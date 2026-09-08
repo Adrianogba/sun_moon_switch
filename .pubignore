@@ -15,7 +15,7 @@ pubspec.lock
 .vscode/
 .metadata
 
-# Recorded animation frames — only the stitched GIFs are shipped.
+# Recorded animation frames. Only the stitched GIFs are shipped.
 .media/
 
 # Tooling that regenerates the README media.
