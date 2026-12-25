@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'sun_moon_switch_colors.dart';
 import 'sun_moon_switch_painter.dart';
@@ -58,8 +58,8 @@ enum SunMoonSwitchSize {
 /// )
 /// ```
 ///
-/// Like [Switch], this is a *controlled* widget: it does not keep its own
-/// state. Pass a new [value] from the parent to make the switch move.
+/// Like Material's `Switch`, this is a *controlled* widget: it does not keep
+/// its own state. Pass a new [value] from the parent to make the switch move.
 ///
 /// Setting [onChanged] to `null` disables the switch.
 ///
@@ -84,6 +84,7 @@ class SunMoonSwitch extends StatefulWidget {
     this.enableFeedback = true,
     this.focusNode,
     this.autofocus = false,
+    this.focusColor = SunMoonSwitch.defaultFocusColor,
     this.semanticLabel,
   })  : assert(width > 0, 'width must be greater than zero'),
         assert(height > 0, 'height must be greater than zero'),
@@ -92,6 +93,9 @@ class SunMoonSwitch extends StatefulWidget {
   /// The default toggle [curve]: an ease-in-out with a gentle overshoot that
   /// makes the orb settle with a springy nudge.
   static const Curve defaultCurve = Cubic(0.68, -0.30, 0.27, 1.28);
+
+  /// The default [focusColor], a blue that shows on light and dark backgrounds.
+  static const Color defaultFocusColor = Color(0xFF3B82F6);
 
   /// Whether the switch is in dark mode.
   ///
@@ -148,6 +152,12 @@ class SunMoonSwitch extends StatefulWidget {
 
   /// Whether the switch should request focus when first shown.
   final bool autofocus;
+
+  /// The color of the ring drawn around the switch while it has keyboard
+  /// focus. Defaults to [defaultFocusColor].
+  ///
+  /// Pass your theme's primary color to match the rest of the app.
+  final Color focusColor;
 
   /// The semantic label announced by screen readers.
   ///
@@ -465,10 +475,7 @@ class _SunMoonSwitchState extends State<SunMoonSwitch>
                       ),
                       if (_focused)
                         BoxShadow(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withValues(alpha: 0.65),
+                          color: widget.focusColor,
                           spreadRadius: 3,
                         ),
                     ],

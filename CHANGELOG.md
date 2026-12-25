@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org/).
 
+## 1.0.1
+
+Maintenance update to keep up with the latest Flutter versions.
+
 ## 1.0.0
 
 First release.

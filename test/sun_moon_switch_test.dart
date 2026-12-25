@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sun_moon_switch/sun_moon_switch.dart';
 
 /// Pumps a fixed number of frames.
@@ -172,6 +172,49 @@ void main() {
       await _settle(tester);
 
       expect(log, <bool>[true]);
+    });
+
+    testWidgets('keyboard focus draws a ring in focusColor', (
+      WidgetTester tester,
+    ) async {
+      const Color ring = Color(0xFF00FF00);
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      addTearDown(
+        () => FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.automatic,
+      );
+      Iterable<Color> shadows() => tester
+          .widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(SunMoonSwitch),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
+          .expand(
+            (DecoratedBox b) =>
+                (b.decoration as BoxDecoration).boxShadow ?? <BoxShadow>[],
+          )
+          .map((BoxShadow s) => s.color);
+
+      final FocusNode node = FocusNode();
+      addTearDown(node.dispose);
+      await tester.pumpWidget(
+        _host(
+          SunMoonSwitch(
+            value: false,
+            onChanged: (_) {},
+            focusNode: node,
+            focusColor: ring,
+          ),
+        ),
+      );
+      await _settle(tester);
+      expect(shadows(), isNot(contains(ring)));
+
+      node.requestFocus();
+      await _settle(tester);
+      expect(shadows(), contains(ring));
     });
 
     testWidgets('the space key activates a focused switch', (

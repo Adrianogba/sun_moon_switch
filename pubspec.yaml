@@ -2,7 +2,7 @@ name: sun_moon_switch
 description: >-
   An animated day/night toggle switch. A sun with drifting clouds becomes a
   cratered moon under twinkling stars.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/Adrianogba/sun_moon_switch
 repository: https://github.com/Adrianogba/sun_moon_switch
 issue_tracker: https://github.com/Adrianogba/sun_moon_switch/issues
@@ -45,5 +45,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  material_ui: ^1.4.0
 
 flutter:

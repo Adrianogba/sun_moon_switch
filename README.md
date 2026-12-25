@@ -177,6 +177,7 @@ the wrong side.
 | `enableFeedback` | `bool` | `true` | Haptics on Android and iOS |
 | `focusNode` | `FocusNode?` | `null` | Keyboard focus control |
 | `autofocus` | `bool` | `false` | Take focus when first shown |
+| `focusColor` | `Color` | `SunMoonSwitch.defaultFocusColor` | Ring shown on keyboard focus |
 | `semanticLabel` | `String?` | `'Dark mode'` | What screen readers announce |
 
 ### `SunMoonSwitchColors`
